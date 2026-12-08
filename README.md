@@ -36,7 +36,8 @@ Firmware is a green-Pico/clone adaptation of
 | --- | --- | --- | --- | --- |
 | `pico` | official Raspberry Pi Pico | 2 MB | 1.62 MB | ~1.49 MB usable |
 | `pico4mb` | RP2040 USB-C clone ("purple" style) | 4 MB | 3.50 MB | ~3.4 MB usable |
-| `pico4mb-buf` | same 4 MB clone, with a 74LVC245A data buffer | 4 MB | 3.50 MB | ~3.4 MB usable |
+| `pico-buf` | official 2 MB Pico, with a 74LVC245A data buffer | 2 MB | 1.62 MB | ~1.49 MB usable |
+| `pico4mb-buf` | 4 MB clone, with a 74LVC245A data buffer | 4 MB | 3.50 MB | ~3.4 MB usable |
 
 The filesystem size must stay a **multiple of 4 KB** — otherwise `_FS_start`
 becomes unaligned and `flash_range_erase()` fails. `1664K` and `3584K` satisfy

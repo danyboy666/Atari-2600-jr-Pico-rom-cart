@@ -139,10 +139,12 @@ sites use the macros **without** a trailing semicolon, inside `if/else` chains.
 
 **Build matrix:**
 
-| Env | Wiring |
-| --- | --- |
-| `pico`, `pico4mb` | 1 kΩ series resistors (default) |
-| `pico4mb-buf` | 3 × 74LVC245A with DIR on GP22 |
+| Env | Board | Wiring |
+| --- | --- | --- |
+| `pico` | official 2 MB Pico | 1 kΩ series resistors (default) |
+| `pico4mb` | 4 MB clone | 1 kΩ series resistors (default) |
+| `pico-buf` | official 2 MB Pico | 3 × 74LVC245A, DIR on GP22 |
+| `pico4mb-buf` | 4 MB clone | 3 × 74LVC245A, DIR on GP22 |
 
 Buffers fitted with a non-buffered build is the one broken combination — DIR
 would float. Resistors with the buffered build is harmless (GP22 simply toggles

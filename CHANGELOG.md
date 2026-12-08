@@ -167,3 +167,19 @@ No firmware change.
 - **The default builds are unchanged** — `pico` and `pico4mb` compile the same
   code path as v1.0.2 (identical flash size) and remain the builds for the 1 kΩ
   resistor wiring.
+
+## v1.0.4 — buffered build for the 2 MB Pico
+
+- New PlatformIO env **`pico-buf`**: official 2 MB Pico with a 74LVC245A data-bus
+  buffer, DIR on GP22 (`-DUSE_DATA_BUFFER=1`). Same firmware as `pico4mb-buf`,
+  1664K filesystem.
+- Build matrix is now complete for both boards:
+
+  | Env | Board | Wiring |
+  | --- | --- | --- |
+  | `pico` | 2 MB Pico | 1 kΩ resistors |
+  | `pico4mb` | 4 MB clone | 1 kΩ resistors |
+  | `pico-buf` | 2 MB Pico | 74LVC245A |
+  | `pico4mb-buf` | 4 MB clone | 74LVC245A |
+
+  Default (resistor) builds remain unchanged.
