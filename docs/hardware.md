@@ -58,6 +58,37 @@ to the Pico.
 - Strain-relieve the cable so it cannot lift the board.
 - Keep the wiring clear of the console shielding and the slot contacts.
 
+## Enclosure and mounting
+
+Planned: a printed enclosure for the Pico and its wiring, **snap-anchored to the
+underside grill** of the console rather than screwed to the shell.
+
+Design requirements:
+
+| Requirement | Why |
+| --- | --- |
+| USB port aligned with the existing cable opening | the cable is the service port for ROMs and reflashing |
+| **Do not cover the whole vent area** | the underside grill is ventilation; the Jr. is passively cooled. Offset the enclosure or leave the majority of the slots open |
+| BOOT button reachable, or a remote momentary switch | BOOTSEL is the only recovery path if the firmware is wedged |
+| Cable strain relief inside the enclosure | pulling the cable must not lift the board or flex the bus wires |
+| Clips engage the grill slots, no screws into the shell | avoids drilling and preserves the case |
+| Finger tab / tool slot for removal | clips should release without prying against the shell |
+| Clearance from the cartridge slot and its flap | the slot must stay unobstructed |
+| No metal contact with the shield or slot contacts | short protection |
+
+Printing notes:
+
+- **PETG over PLA** for the clips: PLA creeps and snaps after a few insertion
+  cycles. If using PLA, make the clips thicker and rely on a slight interference
+  fit rather than a living hinge.
+- ~0.4–0.8 mm interference on the clip is usually enough; chamfer the lead-in.
+- Keep the board supported on standoffs so the USB connector takes no mechanical
+  load.
+
+`UNVERIFIED`: that the underside grill can take the clip load without cracking,
+and that the enclosure does not measurably raise console temperature. Check both
+before finalising the print.
+
 ## Mechanical notes
 
 - The breakout sticks out of the slot; with 0.1" headers fitted it is ~8.5 mm

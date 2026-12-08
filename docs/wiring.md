@@ -23,6 +23,9 @@ What that means in practice:
 - Keep the Pico and the wiring clear of the console's shielding and of the
   cartridge slot's own contacts.
 - **Power the console off** before plugging or unplugging anything inside.
+- Mounting: the planned enclosure is snap-anchored to the underside grill — see
+  `docs/hardware.md` for the mechanical requirements (vent clearance, BOOT access,
+  strain relief, clip design).
 
 ## 1. Cartridge slot pinout
 

@@ -126,3 +126,15 @@ No firmware change.
   the `DATA_DIR_PIN` firmware change, and alternatives (74LVC541A, 74LVC1T45).
 - **`docs/hardware.md`**: BOM notes for the 2/3-pole switch and the optional VSYS
   TVS; internal mounting section.
+
+## Documentation update — enclosure and mounting
+
+No firmware change.
+
+- **`docs/hardware.md`**: new "Enclosure and mounting" section for the planned
+  printed enclosure that snap-anchors to the underside grill — USB port alignment,
+  **vent-clearance warning** (the grill is ventilation; do not cover it),
+  BOOT-button access, cable strain relief, clip design in PETG, and the two
+  mechanical claims that remain **UNVERIFIED** (grill load and console
+  temperature).
+- **`docs/wiring.md`** §0 cross-references it.
