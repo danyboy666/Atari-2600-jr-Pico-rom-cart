@@ -69,6 +69,10 @@ Then:
 The drive stays mounted for as long as USB is connected. When the cart is
 powered from the console there is no USB host, so it boots immediately.
 
+**Right after flashing, no power cycle is needed**: the board reboots itself and
+the drive is available within a few seconds, ready for ROMs. First-boot
+formatting is now milliseconds (`FF_USE_TRIM` disabled), not minutes.
+
 **Reflashing once the cart is inside the console:** plug USB in, wait for the
 drive, then `pio run -e pico4mb -t upload` (the firmware keeps USB alive, so the
 1200-baud reset works). If the firmware is wedged, use BOOTSEL — plan for a
@@ -106,7 +110,7 @@ docs/
   ai-assistance.md   AI disclosure + level-shifter advice review
   project-rules.md   hardware rules, accuracy rules, verification status
   curated-roms.txt   the curated 120-title list (names only)
-  drive-layout.tsv   exact on-card layout (names only)
+  full-layout.tsv    exact on-card layout (names only)
 tools/               flash and ROM-copy helpers
 ```
 

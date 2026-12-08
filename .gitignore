@@ -35,7 +35,9 @@ firmware/data/*.a26
 # Local scratch
 Nouveau dossier/
 captures/
-serial.log
+serial*.log
+.probe*
+.hashes.txt
 .hashes.txt
 .probe.txt
 

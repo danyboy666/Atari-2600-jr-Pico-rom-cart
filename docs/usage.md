@@ -8,6 +8,31 @@ Plan for that when mounting it — see "Getting to BOOTSEL" below.
 
 ---
 
+## 0. Right after flashing — what you should see
+
+**No power cycle is needed.** The UF2 write reboots the board by itself and the
+firmware starts immediately.
+
+| Time after the copy finishes | What happens |
+| --- | --- |
+| ~1 s | board reboots into the new firmware |
+| ~2–5 s | the drive appears in Windows/Explorer |
+| immediately | ROMs can be copied — no waiting, no dialog |
+
+If the volume has to be created (first boot after a filesystem-size change),
+`FF_USE_TRIM` is disabled, so FatFS writes only the boot sector, the FAT and the
+root directory instead of erasing the whole region. Older builds erased 3.5 MB
+through `CTRL_TRIM`, which took minutes and looked like a dead board. The
+mechanism is removed; the exact first-boot time on a blank volume is not yet
+measured, but it is now a handful of 4 KB writes rather than ~900 erases.
+
+If no drive appears within ~30 s:
+
+1. Unplug the USB cable and plug it back in once. The drive should appear within
+   a few seconds.
+2. Still nothing? The firmware did not start — use BOOTSEL (method B below) and
+   reflash.
+
 ## 1. Adding or changing ROMs
 
 The card is a plain FAT volume; the whole drive *is* the ROM folder.

@@ -8,7 +8,8 @@ titles and tooling; the images live on your own card and in your own archive.
 Two files describe the sets (names only):
 
 - `docs/curated-roms.txt` — the curated 120-title list, in tiers.
-- `docs/curated-roms.tsv` — same, machine-readable: `zip`, `group`, `name`.
+- `docs/full-layout.tsv` — the exact card layout actually written
+  (`zip`, source folder, destination folder, name).
 
 The curated list was built from the AtariAge top-100 community vote,
 Atarimania's ratings and GamesRadar's list, then filtered to
@@ -64,8 +65,8 @@ decompressor in the firmware.
 ## Filling the card
 
 ```powershell
-# docs/drive-layout.tsv lines are: zip<TAB>group<TAB>name
-.\tools\copy_curated.ps1 -Tsv ..\docs\drive-layout.tsv -Source "..\ROMS\(1_1) US" -Drive E:
+# docs/full-layout.tsv columns: zip, source subfolder, destination folder, name
+.\tools\copy_roms.ps1 -Tsv ..\docs\full-layout.tsv -Root ..\ROMS -Drive E:
 ```
 
 The script takes the extension from inside each archive and creates the group

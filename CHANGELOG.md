@@ -76,3 +76,19 @@ No firmware change.
   point, the size breakdown of the 452-file set, and the known limits (DPC+ has
   no emulation branch; 8 KB and 32 KB rely on heuristics; Supercharger titles
   are one file per tape).
+
+## v1.0.2 — fast first-boot format, cleanup
+
+- **`FF_USE_TRIM` disabled at build time** (`scripts/extra_script.py` patches the
+  framework's `ffconf.h`, idempotently). With TRIM on, `f_mkfs()` erased every
+  cluster through `CTRL_TRIM` — about 900 × 4 KB erases for a 3.5 MB volume,
+  which took minutes and made a freshly flashed board look dead. Formatting now
+  only writes the boot sector, FAT and root directory.
+- **Drive is ready immediately after flashing**: no power cycle needed, the board
+  reboots itself and the drive appears within a few seconds
+  (`docs/usage.md` §0).
+- Repository cleanup: maintainer-only files (`AGENTS.md`, `opencode.json`,
+  `opencode_history.md`, `.env.example`) are gitignored and were removed from the
+  repository and its history. Their project-relevant rules are published as
+  `docs/project-rules.md`. Superseded layout files removed; `docs/roms.md` now
+  points at `docs/full-layout.tsv` and `tools/copy_roms.ps1`.
