@@ -113,22 +113,40 @@ The Pico's pins and the buffer must never drive each other:
 
 Propagation delay is 3–7 ns, irrelevant against an 838 ns bus cycle.
 
-### Firmware change
+### Firmware support (implemented)
 
-`include/cartridge_io.h` already flips the data pins with
-`SET_DATA_MODE_IN` / `SET_DATA_MODE_OUT`. Add the DIR pin beside them:
+Built with `-DUSE_DATA_BUFFER=1`, which is what the `pico4mb-buf` PlatformIO env
+does. `include/cartridge_io.h` then defines:
 
 ```c
-#define DATA_DIR_PIN 22
-
-#define SET_DATA_MODE_IN   do { sio_hw->gpio_oe_clr = data_gpio_mask; \
-                                gpio_put(DATA_DIR_PIN, 0); } while (0)
-#define SET_DATA_MODE_OUT  do { gpio_put(DATA_DIR_PIN, 1); \
-                                sio_hw->gpio_oe_set = data_gpio_mask; } while (0)
+static inline void data_mode_in(void) {
+   sio_hw->gpio_oe_clr = data_gpio_mask;      // release the Pico's pins first
+   sio_hw->gpio_clr    = (1u << DATA_DIR_PIN); // then DIR = 0 (B -> A)
+}
+static inline void data_mode_out(void) {
+   sio_hw->gpio_set    = (1u << DATA_DIR_PIN); // DIR = 1 first (A -> B)
+   sio_hw->gpio_oe_set = data_gpio_mask;       // then drive the Pico's pins
+}
 ```
 
-`SET_DATA_MODE(m)` (used in a few places) needs the same treatment. `board.h`
-must free GP22 for this — it is currently listed as spare.
+`SET_DATA_MODE_IN` / `SET_DATA_MODE_OUT` / `SET_DATA_MODE(m)` map onto those
+functions, and `DATA_DIR_PIN` is GP22 (`board.h`). `setup()` initialises GP22 as
+an output parked at DIR = 0, so the buffer is never driving the console before
+the cartridge starts.
+
+The functions exist rather than `do { } while (0)` macros because several call
+sites use the macros **without** a trailing semicolon, inside `if/else` chains.
+
+**Build matrix:**
+
+| Env | Wiring |
+| --- | --- |
+| `pico`, `pico4mb` | 1 kΩ series resistors (default) |
+| `pico4mb-buf` | 3 × 74LVC245A with DIR on GP22 |
+
+Buffers fitted with a non-buffered build is the one broken combination — DIR
+would float. Resistors with the buffered build is harmless (GP22 simply toggles
+an unconnected pin).
 
 ### What this buys over resistors
 

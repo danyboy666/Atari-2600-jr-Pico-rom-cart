@@ -151,3 +151,19 @@ No firmware change.
   mode switch, the `/RES` stage, bankswitching limits, the no-ROMs/no-maintainer
   files policy, and the AI disclosure.
 - **`README.md`**: explicit documentation index table linking every document.
+
+## v1.0.3 — buffered data-bus build
+
+- New PlatformIO env **`pico4mb-buf`** (`-DUSE_DATA_BUFFER=1`) for a 74LVC245A on
+  the data bus with **DIR driven from GP22**.
+- `include/cartridge_io.h`: `SET_DATA_MODE_IN/OUT` now also drive DIR, with the
+  ordering that prevents contention (input: release the Pico's pins before
+  turning the buffer around; output: turn the buffer around before driving).
+  Implemented as inline functions because several call sites use the macros
+  without a trailing semicolon.
+- `include/board.h`: `DATA_DIR_PIN 22`, defined only for the buffered build.
+- `setup()` parks DIR at 0 (read) so the buffer never drives the console before
+  the cartridge starts.
+- **The default builds are unchanged** — `pico` and `pico4mb` compile the same
+  code path as v1.0.2 (identical flash size) and remain the builds for the 1 kΩ
+  resistor wiring.

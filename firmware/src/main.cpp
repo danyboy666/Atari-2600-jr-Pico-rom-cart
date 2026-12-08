@@ -1319,6 +1319,14 @@ void setup() {
    gpio_init_mask(ADDR_GPIO_MASK | DATA_GPIO_MASK | A12_GPIO_MASK);
    gpio_set_dir_in_masked(ADDR_GPIO_MASK | DATA_GPIO_MASK | A12_GPIO_MASK);
 
+#if USE_DATA_BUFFER
+   // Park the data-bus buffer in the read direction (DIR = 0) so it is not
+   // driving the console before the cartridge starts.
+   gpio_init(DATA_DIR_PIN);
+   gpio_set_dir(DATA_DIR_PIN, GPIO_OUT);
+   gpio_put(DATA_DIR_PIN, 0);
+#endif
+
    EEPROM.begin(512);
 
    // The core starts CDC in main() and connects before setup() runs.  Drop USB

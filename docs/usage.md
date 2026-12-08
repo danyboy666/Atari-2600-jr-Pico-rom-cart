@@ -93,6 +93,9 @@ long as the cable is connected.
    pio run -e pico4mb -t upload      # or -e pico
    ```
 
+   Match the build to the wiring: `pico4mb` for the 1 kΩ resistor build,
+   **`pico4mb-buf`** if 74LVC245A buffers are fitted (DIR on GP22).
+
    PlatformIO resets the board with the arduino-pico **1200-baud touch** and
    writes the new image. `tools/flash.sh <file.uf2>` also works if the board is
    already in BOOTSEL.

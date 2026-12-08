@@ -31,7 +31,7 @@ Both use the same pin map, so the same wiring works for either.
 | Option | Parts | When to use |
 | --- | --- | --- |
 | **A — resistors** (current build) | 21 × **1 kΩ** | simple, proven, ~1 mA/line into an unpowered Pico |
-| B — buffered (later revision) | 3 × 74LVC245A + 3 × 100 nF | in-spec, true isolation when unpowered; needs the `DATA_DIR` GPIO on GP22. Full wiring in `docs/level-shifting.md` |
+| B — buffered (later revision) | 3 × 74LVC245A + 3 × 100 nF | in-spec, true isolation when unpowered; DIR on GP22. Flash the **`pico4mb-buf`** build (`-DUSE_DATA_BUFFER=1`). Full wiring in `docs/level-shifting.md` |
 
 Do **not** substitute 220 Ω for option A if a real cartridge can be inserted
 with the Pico unpowered — that raises the injection current to ~5 mA per line.

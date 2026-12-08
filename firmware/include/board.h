@@ -20,7 +20,8 @@ extern char pico_uid[];
 //   A0-A12 : GP0-GP12   (13 contiguous pins, A12 doubles as chip enable)
 //   D0-D7  : GP13-GP20  (8 contiguous pins)
 //   /RES   : GP21       (open-collector NPN stage, see hardware notes)
-//   free   : GP22, GP26, GP27, GP28
+//   DATA_DIR: GP22      (only when built with -DUSE_DATA_BUFFER=1)
+//   free   : GP22 (unless buffered), GP26, GP27, GP28
 // ---------------------------------------------------------------------------
 
 // ADDR GPIO pins       :     GP0 - GP12
@@ -34,6 +35,13 @@ extern char pico_uid[];
 
 // 6507 reset hold      :     GP21 (drives the NPN base through 1k)
 #define RESET_HOLD_PIN 21
+
+// Data-bus buffer direction (74LVC245A on D0-D7).
+//   Only defined when the firmware is built with -DUSE_DATA_BUFFER=1; the
+//   resistor build leaves GP22 untouched.
+#if USE_DATA_BUFFER
+#define DATA_DIR_PIN  22
+#endif
 
 // SD card pins         :     disabled - pins are used by the cartridge bus
 #if USE_SD_CARD
