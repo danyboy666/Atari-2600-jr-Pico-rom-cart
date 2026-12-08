@@ -1,10 +1,20 @@
-# Local secrets
+# ---------------------------------------------------------------------------
+# What must never be committed - see docs/project-rules.md
+# ---------------------------------------------------------------------------
+
+# Secrets
 .env
 .env.*
 *.pem
 *.key
 
-# Maintainer-only working files (never published) - see docs/project-rules.md
+# ROM images
+ROMS/
+*.a26
+firmware/data/*.bin
+firmware/data/*.a26
+
+# Maintainer-only files (never published)
 AGENTS.md
 opencode.json
 opencode_history.md
@@ -13,34 +23,26 @@ opencode_history.md
 opencode-logs/
 ai_scratchpad.md
 
-# PlatformIO / build output
+# Build output
 .pio/
 .pioenvs/
 .piolibdeps/
 build/
 dist/
-
-# Firmware artifacts
 *.uf2
 *.elf
 *.bin
 *.hex
 *.map
 
-# ROM sets - never commit ROM images
-ROMS/
-firmware/data/*.bin
-firmware/data/*.a26
-
 # Local scratch
-Nouveau dossier/
-captures/
 serial*.log
 .probe*
 .hashes.txt
-.hashes.txt
-.probe.txt
+captures/
+Nouveau dossier/
 
-# OS noise
+# OS junk
 .DS_Store
 Thumbs.db
+desktop.ini

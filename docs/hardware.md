@@ -5,7 +5,7 @@
 | Variant | Board | Flash | Notes |
 | --- | --- | --- | --- |
 | 2 MB | official Raspberry Pi Pico | 2 MB | GP23/24/25/29 internal, so the bus is remapped |
-| 4 MB | RP2040 USB-C clone ("purple" style, `RP2040 TYPE-C 4MB`) | 4 MB | needs `boot2_generic_03h_4_padded_checksum.S` |
+| 4 MB | RP2040 USB-C clone (`RP2040 TYPE-C 4MB`) | 4 MB | Winbond W25Q32 confirmed by JEDEC `EF 40 16`; needs `boot2_generic_03h_4_padded_checksum.S` |
 
 Both use the same pin map, so the same wiring works for either.
 
@@ -19,42 +19,47 @@ Both use the same pin map, so the same wiring works for either.
 | 1 | Pico (2 MB) or 4 MB clone | the cartridge |
 | 1 | 2N3904 (or similar NPN) | `/RES` open-collector stage |
 | 1 | 1 kΩ | NPN base resistor |
-| 1 | 10 kΩ | NPN base pull-up to 3V3 (keeps reset released when unpowered) |
+| 1 | 10 kΩ | NPN base pull-up to 3V3 (reset released when unpowered) |
 | 1 | 1N5819 or BAT85 Schottky | console +5 V → VSYS reverse protection |
 | 1 | 100 µF electrolytic + 100 nF ceramic | VSYS decoupling |
-| 1 | SPDT switch | cuts Pico power when a physical cart is used |
+| 1 | **DPDT switch** (3-pole if available) | internal cart / real cartridge selection — see `docs/wiring.md` §7 |
 | — | 24-way ribbon or 23 wires, headers | slot breakout to Pico |
 
-### Option A — series resistors (simple)
+### Bus protection (choose one)
 
-| Qty | Part |
-| --- | --- |
-| 21 | 220 Ω – 470 Ω resistors (A0–A12, D0–D7) |
-
-### Option B — buffered (in spec, recommended)
-
-| Qty | Part | Purpose |
+| Option | Parts | When to use |
 | --- | --- | --- |
-| 2 | 74LVC245A | A0–A11 and A12, 5 V → 3.3 V |
-| 1 | 74LVC245A | D0–D7 bidirectional, DIR from GP22 |
-| 3 | 100 nF | one per buffer, close to VCC |
+| **A — resistors** (default) | 21 × **1 kΩ** | simple, proven, ~1 mA/line into an unpowered Pico |
+| B — buffered | 3 × 74LVC245A + 3 × 100 nF | in-spec, true isolation when unpowered; needs the `DATA_DIR` GPIO on GP22 |
 
-Option B needs the `DATA_DIR_PIN` firmware change described in
-`level-shifting.md`.
+Do **not** substitute 220 Ω for option A if a real cartridge can be inserted
+with the Pico unpowered — that raises the injection current to ~5 mA per line.
+
+## Mode switch wiring
+
+| Pole | Connection |
+| --- | --- |
+| CH1 | slot +5 V → Schottky → Pico `VSYS` (on/off) |
+| CH2 | buffer `/OE` → GND (enabled) / 3V3 (tri-stated) — option B only |
+| CH3 | 6507 `/RES` NPN base → GND (forces the reset stage off) |
+
+Positions and the operating procedure are in `docs/wiring.md` §7.
 
 ## Mechanical notes
 
 - The breakout sticks out of the slot; with 0.1" headers fitted it is ~8.5 mm
-  tall, so the shell will not close. Fine for bring-up; for the finished
-  install, solder wires straight to the header pads.
-- The board is keyed by its tapered nose and the notch at x ≈ 35–39 mm. It only
-  fits one way — check `insertion.jpg` in the UnoCart repo.
+  tall, so the shell will not close. For the finished install, solder wires
+  straight to the header pads.
+- The board is keyed by its tapered nose and the notch at x ≈ 35–39 mm; it only
+  fits one way.
+- Bring the Pico's **BOOT button** (or a momentary switch across it) and USB port
+  to the outside of the shell, or accept opening the console for recovery.
 - `UNVERIFIED`: clearance inside a Jr. shell, and whether the internal wiring
-  disturbs the cartridge slot's own contacts.
+  disturbs the slot's own contacts.
 
-## Reference parts already evaluated and rejected
+## Rejected parts
 
-| Part | Why not |
+| Part | Why |
 | --- | --- |
-| BSS138 I²C level-shifter modules | ~500 ns rise times from 10 kΩ pull-ups, too slow for an 838 ns bus cycle |
-| SN74AHCT125N | 5 V-only and unidirectional; cannot step 5 V down, and the data bus must be readable |
+| BSS138 I²C level-shifter modules | ~500 ns rise times from 10 kΩ pull-ups (too slow for an 838 ns cycle), and their body diode does not isolate an unpowered Pico |
+| SN74AHCT125N | 5 V-only VCC so it cannot step 5 V down; unidirectional, and the slot has no R/W line so `/OE` would need a GPIO |

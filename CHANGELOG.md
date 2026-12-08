@@ -92,3 +92,21 @@ No firmware change.
   repository and its history. Their project-relevant rules are published as
   `docs/project-rules.md`. Superseded layout files removed; `docs/roms.md` now
   points at `docs/full-layout.tsv` and `tools/copy_roms.ps1`.
+
+## Documentation update — wiring decisions, safety, commit policy
+
+No firmware change.
+
+- **`docs/wiring.md` rewritten** around the final decisions: **1 kΩ** series
+  resistors (with the injection-current table that justifies it), the mode-switch
+  table for CH1/CH2/CH3, the power-off procedure, and a "what is and is not
+  isolated" analysis.
+- **`docs/level-shifting.md`** now records the parts actually on hand and why they
+  were rejected: BSS138 modules (~500 ns rise time from 10 kΩ pull-ups, and their
+  body diode does not isolate an unpowered Pico) and SN74AHCT125N (5 V-only VCC,
+  unidirectional, and the slot has no R/W line so `/OE` would need a GPIO).
+- **`docs/hardware.md`** BOM updated: 21 × 1 kΩ, DPDT mode switch, NPN reset
+  stage, Schottky, decoupling; rejected-parts table added.
+- **`docs/usage.md`** gained the "using a real cartridge instead" workflow.
+- **`docs/project-rules.md`** now lists everything that must never be committed
+  (not just `.env`) and the ≥ 1 kΩ rule.
