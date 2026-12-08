@@ -110,3 +110,19 @@ No firmware change.
 - **`docs/usage.md`** gained the "using a real cartridge instead" workflow.
 - **`docs/project-rules.md`** now lists everything that must never be committed
   (not just `.env`) and the ≥ 1 kΩ rule.
+
+## Documentation update — internal install, Zener guidance, LVC245 method
+
+No firmware change.
+
+- **`docs/wiring.md`**: new §0 "Internal installation" (USB service port through
+  the shell opening, BOOTSEL fallback, strain relief); a "do we need Zener
+  diodes?" answer — not on the 21 bus lines, optional TVS on `VSYS`; and the mode
+  switch now covers **both** 2-pole and 3-pole switches (CH1 power, CH2 reset
+  force-off, CH3 buffer `/OE` only for the buffered build).
+- **`docs/level-shifting.md`**: the full **3 × 74LVC245A** method documented for
+  the later revision — pin-level connections for the address and data buses, DIR
+  convention, the read→write / write→read sequencing that prevents contention,
+  the `DATA_DIR_PIN` firmware change, and alternatives (74LVC541A, 74LVC1T45).
+- **`docs/hardware.md`**: BOM notes for the 2/3-pole switch and the optional VSYS
+  TVS; internal mounting section.

@@ -67,11 +67,88 @@ resistor into the GPIO. Not worth it.
 Unnecessary. A12 is the enable line, active **high**, and is read directly in
 software.
 
+
+## The proper method: 3 × 74LVC245A
+
+This is the in-spec build, kept here for when the resistor prototype is revised.
+
+**Part:** 74LVC245A — octal bus transceiver, 3-state outputs.
+**Supply:** VCC = **3.3 V** (do not power it from 5 V). Its inputs are 5 V
+tolerant, so the console side can sit at 5 V while it runs from 3.3 V.
+
+### Address bus — two chips (13 lines)
+
+| Signal | Connection |
+| --- | --- |
+| VCC / GND | 3.3 V / GND, 100 nF across each chip |
+| B1–B8 | cartridge edge A0–A7 (5 V side) |
+| A1–A8 | Pico GP0–GP7 (3.3 V side) |
+| DIR | **LOW** (data flows B→A, console → Pico) |
+| /OE | **LOW** (always enabled) |
+
+Second chip takes A8–A12 on B1–B5 and GP8–GP12 on A1–A5. Unused B6–B8/A6–A8 are
+left unconnected.
+
+### Data bus — one chip (8 lines, bidirectional)
+
+| Signal | Connection |
+| --- | --- |
+| VCC / GND | 3.3 V / GND, 100 nF |
+| A1–A8 | Pico GP13–GP20 |
+| B1–B8 | cartridge edge D0–D7 |
+| DIR | **GP22** |
+| /OE | **LOW** (always enabled; DIR does the switching) |
+
+Direction convention on a '245: **DIR high = A→B** (Pico drives the console),
+**DIR low = B→A** (console drives the Pico).
+
+### Direction sequencing (important)
+
+The Pico's pins and the buffer must never drive each other:
+
+| Transition | Order |
+| --- | --- |
+| read → write | set **DIR = high** first, then make the Pico pins outputs |
+| write → read | make the Pico pins **inputs** first, then set **DIR = low** |
+
+Propagation delay is 3–7 ns, irrelevant against an 838 ns bus cycle.
+
+### Firmware change
+
+`include/cartridge_io.h` already flips the data pins with
+`SET_DATA_MODE_IN` / `SET_DATA_MODE_OUT`. Add the DIR pin beside them:
+
+```c
+#define DATA_DIR_PIN 22
+
+#define SET_DATA_MODE_IN   do { sio_hw->gpio_oe_clr = data_gpio_mask; \
+                                gpio_put(DATA_DIR_PIN, 0); } while (0)
+#define SET_DATA_MODE_OUT  do { gpio_put(DATA_DIR_PIN, 1); \
+                                sio_hw->gpio_oe_set = data_gpio_mask; } while (0)
+```
+
+`SET_DATA_MODE(m)` (used in a few places) needs the same treatment. `board.h`
+must free GP22 for this — it is currently listed as spare.
+
+### What this buys over resistors
+
+- 5 V never reaches an RP2040 pin.
+- With VCC removed the buffers are high-Z (`Ioff`), so a real cartridge sees an
+  untouched bus — real isolation, not just current limiting.
+- No 1 kΩ series resistors needed on the bus.
+
+### Alternatives
+
+- **74LVC541A** (unidirectional, non-inverting) for the address side — cheaper
+  than a '245 there.
+- **74LVC1T45** per line if you prefer single-bit translators; 21 parts, but no
+  shared DIR/OE wiring.
+
 ## Summary
 
 | Approach | In spec | Bidirectional | Isolates when off | Parts |
 | --- | --- | --- | --- | --- |
-| 1 kΩ series resistors | no (clamp-limited) | yes | partially (~1 mA/line) | 21 resistors |
-| 3 × 74LVC245A | yes | yes (DIR on GP22) | yes (`Ioff`) | 3 ICs + decoupling |
+| **1 kΩ series resistors** (current build) | no (clamp-limited) | yes | partially (~1 mA/line) | 21 resistors |
+| **3 × 74LVC245A** (proper build) | yes | yes (DIR on GP22) | yes (`Ioff`) | 3 ICs + decoupling |
 | BSS138 modules | no | yes, but 500 ns | no | — |
 | SN74AHCT125N | no | no | no | — |

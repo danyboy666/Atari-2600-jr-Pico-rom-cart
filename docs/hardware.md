@@ -22,15 +22,16 @@ Both use the same pin map, so the same wiring works for either.
 | 1 | 10 kΩ | NPN base pull-up to 3V3 (reset released when unpowered) |
 | 1 | 1N5819 or BAT85 Schottky | console +5 V → VSYS reverse protection |
 | 1 | 100 µF electrolytic + 100 nF ceramic | VSYS decoupling |
-| 1 | **DPDT switch** (3-pole if available) | internal cart / real cartridge selection — see `docs/wiring.md` §7 |
+| 1 | **DPDT switch** (3-pole if available) | internal cart / real cartridge selection — see `docs/wiring.md` §7. 2 poles is enough for the resistor build; the 3rd is only for buffers |
+| 1 | 5.6 V TVS/Zener on `VSYS` (optional) | guards against spikes on the console's 5 V rail |
 | — | 24-way ribbon or 23 wires, headers | slot breakout to Pico |
 
 ### Bus protection (choose one)
 
 | Option | Parts | When to use |
 | --- | --- | --- |
-| **A — resistors** (default) | 21 × **1 kΩ** | simple, proven, ~1 mA/line into an unpowered Pico |
-| B — buffered | 3 × 74LVC245A + 3 × 100 nF | in-spec, true isolation when unpowered; needs the `DATA_DIR` GPIO on GP22 |
+| **A — resistors** (current build) | 21 × **1 kΩ** | simple, proven, ~1 mA/line into an unpowered Pico |
+| B — buffered (later revision) | 3 × 74LVC245A + 3 × 100 nF | in-spec, true isolation when unpowered; needs the `DATA_DIR` GPIO on GP22. Full wiring in `docs/level-shifting.md` |
 
 Do **not** substitute 220 Ω for option A if a real cartridge can be inserted
 with the Pico unpowered — that raises the injection current to ~5 mA per line.
@@ -44,6 +45,18 @@ with the Pico unpowered — that raises the injection current to ~5 mA per line.
 | CH3 | 6507 `/RES` NPN base → GND (forces the reset stage off) |
 
 Positions and the operating procedure are in `docs/wiring.md` §7.
+
+## Internal mounting
+
+The cart is installed under the shell, beside an opening that passes a USB cable
+to the Pico.
+
+- USB is the service port: ROM transfers and the 1200-baud reflash both work
+  through it.
+- BOOTSEL is not reachable through a cable opening — fit a momentary switch
+  across the Pico's BOOT button, or accept opening the shell after a bad flash.
+- Strain-relieve the cable so it cannot lift the board.
+- Keep the wiring clear of the console shielding and the slot contacts.
 
 ## Mechanical notes
 

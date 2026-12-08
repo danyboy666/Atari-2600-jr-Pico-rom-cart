@@ -4,6 +4,26 @@ Status: **planned, not yet built.** Everything below is derived from files
 (`firmware/include/board.h`, the UnoCart breakout EAGLE file) and datasheets.
 Anything not measured on the actual console is marked **UNVERIFIED**.
 
+## 0. Internal installation
+
+The cart lives **inside** the shell, under the console, next to an existing
+opening large enough to pass a USB cable to the Pico.
+
+What that means in practice:
+
+- **USB is the service port.** With the cable through the opening you get the ROM
+  drive and the 1200-baud reset without opening the console. That is the normal
+  way to add ROMs and to reflash.
+- **BOOTSEL is the fallback** and is not reachable through a cable opening. Bring
+  a momentary switch wired across the Pico's BOOT button to somewhere reachable,
+  or accept opening the shell if the firmware is ever wedged. Without this, a bad
+  flash means opening the console.
+- **Strain relief** the USB cable inside the shell so pulling it cannot lift the
+  Pico or flex the bus wires.
+- Keep the Pico and the wiring clear of the console's shielding and of the
+  cartridge slot's own contacts.
+- **Power the console off** before plugging or unplugging anything inside.
+
 ## 1. Cartridge slot pinout
 
 24-contact, 0.1" pitch, dual-sided edge connector. Two published numbering
@@ -95,8 +115,21 @@ Timing is unaffected at 1 kΩ: rise time ≈ 1 kΩ × ~50 pF ≈ **50 ns** again
 required for signal integrity**.
 
 An in-spec alternative is 3 × 74LVC245A (2 for A0–A12, 1 for D0–D7 with DIR on
-GP22). See `docs/level-shifting.md` for why the parts already on hand (BSS138
-modules, SN74AHCT125N) are not suitable.
+GP22). See `docs/level-shifting.md` for the full method and for why the parts
+already on hand (BSS138 modules, SN74AHCT125N) are not suitable.
+
+### Do we need Zener diodes?
+
+**Not on the 21 bus lines.** The intended clamp is the RP2040's own ESD diodes,
+current-limited by the 1 kΩ resistors. Adding 21 Zeners would:
+
+- add ~10–50 pF per line of capacitance, slowing edges for no benefit;
+- leak and load the console's drivers;
+- protect nothing the internal clamps plus 1 kΩ do not already handle.
+
+**One Zener/TVS on `VSYS` is reasonable** (optional): a 5.6 V part
+(SMAJ5.0A or similar) across VSYS to GND guards against spikes on the console's
+5 V rail. It is not required for the cart to work.
 
 ## 5. Power
 
@@ -141,15 +174,22 @@ The switch removes **power**, not just software.
 | Pole | Wiring | Position **INTERNAL** | Position **REAL CART** |
 | --- | --- | --- | --- |
 | **CH1** | slot +5 V → Schottky → `VSYS` | closed: Pico powered | **open: Pico unpowered** |
-| **CH2** | buffer `/OE` (only if buffers fitted) | to GND: buffers enabled | to 3V3: buffers tri-stated |
-| **CH3** | 6507 `/RES` NPN base → GND | open: firmware controls reset | **closed: transistor forced off** |
+| **CH2** | 6507 `/RES` NPN base → GND | open: firmware controls reset | **closed: transistor forced off** |
+| **CH3** | buffer `/OE` (only if LVC245 fitted) | to GND: buffers enabled | to 3V3: buffers tri-stated |
+
+**If your switch has only 2 poles** (DPDT): use CH1 and CH2. That is complete for
+the resistor build — CH3 exists only for the buffered build, and with resistors
+there is nothing to tri-state.
+
+**If it has 3 poles**: add CH3 as above. It costs nothing and is ready if you
+later fit the 74LVC245A buffers.
 
 - **CH1** is mandatory. With it open the Pico is dead, its GPIOs are high-Z, and
   the 1 kΩ resistors keep injection at ~1 mA per line.
-- **CH3** matters if the Pico is powered from USB while a real cart is inserted:
+- **CH2** matters if the Pico is powered from USB while a real cart is inserted:
   it guarantees the NPN cannot hold the console in reset regardless of firmware
-  state.
-- **CH2** only applies if 74LVC245A buffers are fitted; with resistors only it
+  state. Worth fitting even in the resistor build.
+- **CH3** only applies if 74LVC245A buffers are fitted; with resistors only it
   is unused.
 
 ### Operating procedure (print this inside the shell)
