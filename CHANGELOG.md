@@ -138,3 +138,16 @@ No firmware change.
   mechanical claims that remain **UNVERIFIED** (grill load and console
   temperature).
 - **`docs/wiring.md`** §0 cross-references it.
+
+## Documentation update — consolidated design record
+
+No firmware change.
+
+- **`docs/design-decisions.md`** added: D1–D15, each with the decision, the
+  reason, the consequence and an honest status. Covers the PlusCart base and pin
+  remap, FatFS over LittleFS, mass storage over a serial protocol, the dual-core
+  flash rule, stock clock, watchdog and boot trace, `FF_USE_TRIM`, 4 KB
+  alignment, 3-letter folders and the 32-character limit, 1 kΩ resistors, the
+  mode switch, the `/RES` stage, bankswitching limits, the no-ROMs/no-maintainer
+  files policy, and the AI disclosure.
+- **`README.md`**: explicit documentation index table linking every document.

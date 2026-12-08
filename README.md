@@ -109,10 +109,28 @@ docs/
   hardware.md        BOM and board variants
   ai-assistance.md   AI disclosure + level-shifter advice review
   project-rules.md   hardware rules, accuracy rules, verification status
+  design-decisions.md why each choice was made (D1-D15)
   curated-roms.txt   the curated 120-title list (names only)
   full-layout.tsv    exact on-card layout (names only)
 tools/               flash and ROM-copy helpers
 ```
+
+## Documentation index
+
+| Document | Contents |
+| --- | --- |
+| [docs/usage.md](docs/usage.md) | flashing, the ROM drive, using a real cartridge |
+| [docs/wiring.md](docs/wiring.md) | slot pinout, 1 kΩ bus, power, `/RES`, mode switch, bring-up checklist |
+| [docs/level-shifting.md](docs/level-shifting.md) | 1 kΩ vs 74LVC245A; why BSS138 and SN74AHCT125N were rejected |
+| [docs/hardware.md](docs/hardware.md) | BOM, enclosure and mounting |
+| [docs/storage.md](docs/storage.md) | filesystem, capacity, folder layout |
+| [docs/roms.md](docs/roms.md) | curated list, naming rules, filling the card |
+| [docs/bankswitching.md](docs/bankswitching.md) | supported schemes and the limits |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | every failure hit, and its cause |
+| [docs/design-decisions.md](docs/design-decisions.md) | why each decision was made (D1–D15) |
+| [docs/project-rules.md](docs/project-rules.md) | non-negotiable rules and verification status |
+| [docs/ai-assistance.md](docs/ai-assistance.md) | AI disclosure and the level-shifter review |
+| [CHANGELOG.md](CHANGELOG.md) | release history |
 
 ## License and credits
 
