@@ -1,0 +1,44 @@
+# Local secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Maintainer-only working files (never published) - see docs/project-rules.md
+AGENTS.md
+opencode.json
+opencode_history.md
+.opencode/
+.opencode-workspace/
+opencode-logs/
+ai_scratchpad.md
+
+# PlatformIO / build output
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+dist/
+
+# Firmware artifacts
+*.uf2
+*.elf
+*.bin
+*.hex
+*.map
+
+# ROM sets - never commit ROM images
+ROMS/
+firmware/data/*.bin
+firmware/data/*.a26
+
+# Local scratch
+Nouveau dossier/
+captures/
+serial.log
+.hashes.txt
+.probe.txt
+
+# OS noise
+.DS_Store
+Thumbs.db

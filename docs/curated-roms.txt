@@ -1,0 +1,130 @@
+Curated Atari 2600 set for the internal cart
+Source folder: (1_1) US   |   120 titles   |   no homebrews/prototypes
+Tier A = essential, B = classics, C = depth picks
+
+--- Tier A ---
+Adventure
+Pitfall!
+Pitfall! II Lost Caverns
+Kaboom!
+River Raid
+HERO
+Warlords
+Space Invaders
+Yar's Revenge
+Asteroids
+Ms Pac-Man
+Solaris
+Missile Command
+Berzerk
+Keystone Kapers
+Demon Attack
+Frogger
+Defender II
+Seaquest
+Enduro
+Centipede
+Cosmic Ark
+Dig Dug
+Frostbite
+Super Breakout
+Raiders of the Lost Ark
+California Games
+Circus
+Phoenix
+Tapper
+Millipede
+Jr Pac-Man
+Galaxian
+Q-Bert
+Combat
+Beamrider
+Jungle Hunt
+Battlezone
+Crystal Castles
+Midnight Magic
+Defender
+Pac-Man
+Starmaster
+Mario Bros
+Montezuma's Revenge
+Pressure Cooker
+Indy 500
+Pole Position
+BMX Air Master
+Joust
+
+--- Tier B ---
+Donkey Kong
+Robot Tank
+Vanguard
+Megamania
+Spider Fighter
+Ghostbusters
+Pigs in Space
+Chopper Command
+Decathlon
+RealSports Tennis
+Oink!
+Grand Prix
+Atlantis
+Tennis
+Road Runner
+Wizard of Wor
+ET - The Extra-Terrestrial
+Donkey Kong Junior
+Moon Patrol
+Mr Do!
+Zaxxon
+Laser Gates
+Dragster
+Freeway
+Skiing
+Stampede
+Barnstorming
+Boxing
+Ice Hockey
+Haunted House
+Video Pinball
+Breakout
+Air-Sea Battle
+Golf
+Fishing Derby
+Kangaroo
+Kung Fu Master
+Popeye
+Rampage!
+Spy Hunter
+Star Raiders
+Turmoil
+Thunderground
+Dark Chambers
+Mountain King
+Frankenstein's Monster
+Alien
+China Syndrome
+Beefsteak Tomatoes
+Fantastic Voyage
+
+--- Tier C ---
+Quest for Quintana Roo
+Bumper Bash
+Commando Raid
+Bank Heist
+Fast Food
+Journey - Escape
+Tunnel Runner
+Xenophobe
+Off the Wall
+Pete Rose Baseball
+Dodge 'em
+Smurfs
+Superman
+Spitfire Attack
+River Patrol
+Amidar
+Star Voyager
+Cosmic Commuter
+Plaque Attack
+Krull
+

@@ -1,0 +1,78 @@
+# Changelog
+
+## v1.0.0-4mb — RP2040 4 MB clone
+
+Same firmware as `v1.0.0-2mb`, built for RP2040 boards with **4 MB** of flash
+(e.g. the "RP2040 TYPE-C 4MB" purple-style clone).
+
+- Board definition `pico4mb` (`upload.maximum_size = 4194304`).
+- Filesystem **3584K** (3.50 MB) → ~3.4 MB of ROM storage.
+- Boot stage 2: `boot2_generic_03h_4_padded_checksum.S`, because clone flash
+  parts are usually not W25Q080-compatible. **Flashing the 2 MB build onto a
+  clone may leave it not booting at all.**
+- Sketch headroom 508 KB (firmware currently 264 KB).
+
+Asset: `firmware-pico4mb-4mb.uf2`
+
+## v1.0.0-2mb — official Raspberry Pi Pico (2 MB)
+
+First published build.
+
+- Derived from PlusCart-Pico `45b1605` (GPL-3.0), adapted for the official
+  green Pico: bus remapped to `GP0–GP12` (A0–A12), `GP13–GP20` (D0–D7),
+  `GP21` (6507 `/RES` hold), because GP23/24/25/29 are internal on that board.
+- ROM storage: FatFS on the `_FS` partition, **1664K** (1.62 MB), auto-format,
+  no wear-levelling (4 KB clusters), volume 1 564 672 B, ~1.49 MB usable.
+- USB mass storage: the drive **is** the ROM folder and stays mounted while the
+  cable is connected — no timeout. Unplugging starts the cartridge.
+- Single USB enumeration (the CDC-only device is dropped before setup), so
+  Windows no longer sees the cart twice.
+- `tud_task()` is pumped on core0 while core1 serves the cartridge bus, so USB
+  is never starved.
+- 6507 `/RES` hold from `setup()`, released in `loop()`.
+- Boot trace (`-DDBG_TRACE=1`) to EEPROM plus a 30 s watchdog: a wedged boot is
+  recoverable and diagnosable.
+
+Asset: `firmware-pico-2mb.uf2`
+
+## Notes for both releases
+
+- **No ROMs are included.** The repository only lists titles.
+- Firmware licence: GPL-3.0, inherited from PlusCart-Pico.
+- The `.uf2` must match the board's flash size. 2 MB build on a 2 MB Pico;
+  4 MB build on a 4 MB clone.
+
+## v1.0.1 — clone boot fixes (2 MB and 4 MB)
+
+Fixes two bugs found on real hardware (RP2040 USB-C clone, Winbond W25Q32 4 MB).
+
+- **Overclock is now opt-in.** `set_sys_clock_khz(120000, true)` ran before USB
+  was configured and left clones unable to enumerate at all. Default is now the
+  stock clock; opt in with `-DCART_OC_MHZ=<mhz>`.
+- **Watchdog raised from 120 s to 600 s.** The first boot has to create the
+  filesystem; 3.5 MB takes minutes, so the 120 s watchdog rebooted the board
+  mid-format every time and the drive never appeared. It now formats once and
+  mounts instantly afterwards.
+- Boot2 for the 4 MB profile stays `boot2_generic_03h_4_padded_checksum.S`.
+
+Verified: 4 MB board mounts a 3,530,752 B volume (3.37 MB), 452 ROMs copied,
+438,272 B free.
+
+Assets: `firmware-pico-2mb.uf2`, `firmware-pico4mb-4mb.uf2`
+
+## Documentation update — AI disclosure and operating guide
+
+No firmware change.
+
+- **AI-assistance disclosure** added to `README.md` and a new
+  `docs/ai-assistance.md`, which also reviews an external AI (Gemini)
+  conversation about level shifting and records what was wrong in it:
+  "RP2040 pins are 5 V tolerant" (false, abs max 3.6 V) and "the 2600 supplies
+  5 V on pin 20" (false, it is contact 11/23).
+- **`docs/usage.md`** — how to reflash over USB once the cart is installed in the
+  console (1200-baud touch while the drive is served, or BOOTSEL), how to add or
+  change ROMs, name/length/extension limits, and the safety rules.
+- **`docs/bankswitching.md`** — every supported scheme with its emulation entry
+  point, the size breakdown of the 452-file set, and the known limits (DPC+ has
+  no emulation branch; 8 KB and 32 KB rely on heuristics; Supercharger titles
+  are one file per tape).

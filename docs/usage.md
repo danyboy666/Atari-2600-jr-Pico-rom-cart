@@ -1,0 +1,108 @@
+# Using the cart
+
+Two things you do with it: **reflash the firmware** and **put ROMs on the card**.
+Both happen over the same USB connection.
+
+The cartridge is installed inside the console, so USB access is the only way in.
+Plan for that when mounting it — see "Getting to BOOTSEL" below.
+
+---
+
+## 1. Adding or changing ROMs
+
+The card is a plain FAT volume; the whole drive *is* the ROM folder.
+
+1. Plug the Pico into a PC with a **data-capable** USB cable.
+2. A drive appears (e.g. `E:`). Nothing to install.
+3. Copy `.a26` / `.bin` / `.rom` files into `rom\`, or into any subfolder —
+   subfolders show up as submenus on the console.
+4. **Unplug the cable.** That is what starts the cartridge. (While the drive is
+   mounted the firmware holds the 6507 in reset, so the console shows nothing —
+   that is normal.)
+
+Rules and limits:
+
+| Item | Limit |
+| --- | --- |
+| File name | **32 characters max** (the menu truncates longer names, and a truncated name will not load) |
+| Extensions | `.a26`, `.bin`, `.rom` — detected by size/content, not by extension |
+| Archives | **not supported** — there is no decompressor; keep `.zip` off the card |
+| Cluster size | 4 KB, so every file rounds up to the next 4 KB |
+| Path length | 255 characters total |
+
+Current layout on the 4 MB build:
+
+```text
+<drive>:\rom\
+  US\0-9  US\A-B-C  US\D-E-F  US\G-H-I  US\J-K-L
+  US\M-N-O  US\P-Q-R  US\S-T-U  US\V-W-X  US\Y-Z
+  Europe-NTSC\  Europe-PAL\  Brazil\  Cassettes\  Light-Gun\  Special\
+```
+
+Scripted fills (optional):
+
+```powershell
+# docs/full-layout.tsv columns: zip, source subfolder, destination folder, name
+.\tools\copy_roms.ps1 -Tsv ..\docs\full-layout.tsv -Root ..\ROMS -Drive E:
+```
+
+Free space is shown by Windows. On a full card, copy fewer titles or move to a
+board with more flash.
+
+---
+
+## 2. Reflashing the firmware
+
+### Method A — while the cart is running (no button needed)
+
+This works because the firmware keeps USB alive and serves the drive for as
+long as the cable is connected.
+
+1. Plug the Pico into the PC.
+2. Wait for the drive to appear (it may take a few seconds; the first boot after
+   a filesystem change can take minutes).
+3. Flash:
+
+   ```sh
+   cd firmware
+   pio run -e pico4mb -t upload      # or -e pico
+   ```
+
+   PlatformIO resets the board with the arduino-pico **1200-baud touch** and
+   writes the new image. `tools/flash.sh <file.uf2>` also works if the board is
+   already in BOOTSEL.
+
+   `UNVERIFIED`: `pio run -t upload` has not been exercised end to end on this
+   install; the 1200-baud touch itself has been observed working.
+
+### Method B — BOOTSEL button
+
+Use this when the firmware is hung or USB never appears.
+
+- **Official Pico:** hold **BOOTSEL**, plug USB in, release when `RPI-RP2`
+  appears. Drag `firmware.uf2` onto it.
+- **Clone with BOOT + RESET:** hold **BOOT**, tap **RESET**, release **BOOT**.
+  Same `RPI-RP2` drive appears.
+
+### Getting to BOOTSEL once the cart is inside the console
+
+The board is internal, so decide this at build time:
+
+- leave the Pico's USB port reachable through a cut-out, **and**
+- bring the BOOT button (or a momentary switch wired across it) to the outside,
+  or
+- accept opening the shell for recovery.
+
+Without either, a wedged firmware means opening the console.
+
+---
+
+## 3. Safety while doing either
+
+- **Power the console off** before switching modes or inserting a cartridge.
+- While the drive is mounted the console is held in reset — do not expect a
+  picture.
+- The cart and a physical cartridge must never drive the bus together; the
+  power switch handles that. Power off before flipping it.
+- Never leave `.zip` files on the card; the menu lists them and they cannot
+  load.
