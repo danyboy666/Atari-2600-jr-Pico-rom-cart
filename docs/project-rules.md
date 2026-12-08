@@ -36,7 +36,8 @@ repository **and its history** — a later commit does not unpublish it.
 - On an **official Pico**, GP23, GP24, GP25 and GP29 are internal and must never
   be assigned. The bus is therefore remapped to GP0–GP21.
 - **Never** allow the internal cart and a physical cartridge to drive the bus at
-  the same time. The mode switch removes **power** (CH1); that is mandatory.
+  the same time. The mode switch removes **power** (channel CH2); that is
+  mandatory. CH3 forces the `/RES` stage off; the switch has two positions.
 - Keep the **Schottky diode** between Atari +5 V and `VSYS`; USB power must not
   back-feed the console.
 - An **unpowered Pico must not hold the 6507 `/RES` line low**. The NPN stage

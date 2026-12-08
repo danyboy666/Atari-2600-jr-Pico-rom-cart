@@ -151,8 +151,10 @@ already drives the 6507 (TTL `VIH` = 2.0 V).
 
 ## D11 — Mode switch removes power, not just software
 
-**Decision:** CH1 cuts the Pico's +5 V; CH2 forces the `/RES` stage off; CH3
-(only with buffers) tri-states them.
+**Decision:** **CH2** cuts the Pico's +5 V; **CH3** forces the `/RES` stage off.
+The switch has two positions (INTERNAL / REAL CART); CH1 is unused. Buffers would
+need a third channel for `/OE`, so the buffered build relies on the USB cable
+being unplugged in REAL CART mode.
 
 **Why:** the internal cart and a physical cartridge must never drive the bus
 together. Cutting power is the only state that cannot be undone by firmware.

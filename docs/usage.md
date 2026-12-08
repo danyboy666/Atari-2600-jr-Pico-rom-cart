@@ -129,20 +129,23 @@ Without either, a wedged firmware means opening the console.
 ## 3. Using a real cartridge instead
 
 The internal cart and a physical cartridge must never drive the bus together.
-A DPDT switch selects which one is active (`docs/wiring.md` §7):
+The switch has **two positions** and uses **CH2 and CH3** (`docs/wiring.md` §7):
 
-| Pole | INTERNAL | REAL CART |
+| Channel | Position INTERNAL | Position REAL CART |
 | --- | --- | --- |
-| CH1 | Pico powered | **Pico unpowered** |
-| CH2 | buffers enabled | buffers tri-stated |
-| CH3 | firmware controls `/RES` | reset stage forced off |
+| **CH2** | Pico powered | **Pico unpowered** |
+| **CH3** | firmware controls `/RES` | **reset stage forced off** |
+
+CH1 is not used by the cart.
 
 **Procedure:** power the console **off** → move the switch → insert or remove the
 cartridge → power on.
 
-With CH1 open the Pico is dead and its pins are high-Z; the 1 kΩ series resistors
+With CH2 open the Pico is dead and its pins are high-Z; the 1 kΩ series resistors
 keep the injection current from the console at about 1 mA per line. That is a
-mitigation, not full isolation — full isolation needs the 74LVC245A build.
+mitigation, not full isolation — full isolation needs the 74LVC245A build, and
+that build additionally needs a third channel for `/OE` (or the USB cable
+unplugged in REAL CART mode).
 
 ## 4. Safety while doing either
 

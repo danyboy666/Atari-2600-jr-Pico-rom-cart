@@ -183,3 +183,20 @@ No firmware change.
   | `pico4mb-buf` | 4 MB clone | 74LVC245A |
 
   Default (resistor) builds remain unchanged.
+
+## Documentation fix — mode switch channels CH2/CH3
+
+- **`docs/usage.md` §3 corrected.** It still carried the *old* pole mapping
+  (CH2 = buffers, CH3 = reset) and implied three positions. It now matches
+  `docs/wiring.md` §7.
+- Switch terminology fixed everywhere: **CH2 and CH3 are channels, not
+  positions**. The switch has two positions, **INTERNAL** and **REAL CART**;
+  CH1 is unused by the cart.
+  - CH2 = Pico +5 V feed
+  - CH3 = 6507 `/RES` NPN base → GND (forces the reset stage off)
+- Buffered build note added: with 74LVC245A fitted, `/OE` needs a **third**
+  channel, so either add one or unplug USB in REAL CART mode (an unpowered LVC
+  part is high-Z via `Ioff`).
+- Also corrected in `docs/hardware.md` (BOM + wiring table),
+  `docs/wiring.md` (power diagram said CH1), `docs/project-rules.md` and
+  `docs/design-decisions.md`.

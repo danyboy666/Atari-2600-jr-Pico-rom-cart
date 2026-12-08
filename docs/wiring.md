@@ -137,7 +137,7 @@ current-limited by the 1 kΩ resistors. Adding 21 Zeners would:
 ## 5. Power
 
 ```text
-slot +5V ──▶ switch CH1 ──▶ 1N5819 / BAT85 ──▶ Pico VSYS
+slot +5V ──▶ switch CH2 ──▶ 1N5819 / BAT85 ──▶ Pico VSYS
                                               + 100 µF and 100 nF to GND
 slot GND ─────────────────────────────────────▶ Pico GND (short, thick)
 ```
@@ -174,26 +174,23 @@ release timing.
 The internal cart and a physical cartridge must never drive the bus together.
 The switch removes **power**, not just software.
 
-| Pole | Wiring | Position **INTERNAL** | Position **REAL CART** |
+**The switch has two positions, INTERNAL and REAL CART. CH2 and CH3 are the two
+channels used by the cart; CH1 is not used.**
+
+| Channel | Wiring | Position **INTERNAL** | Position **REAL CART** |
 | --- | --- | --- | --- |
-| **CH1** | slot +5 V → Schottky → `VSYS` | closed: Pico powered | **open: Pico unpowered** |
-| **CH2** | 6507 `/RES` NPN base → GND | open: firmware controls reset | **closed: transistor forced off** |
-| **CH3** | buffer `/OE` (only if LVC245 fitted) | to GND: buffers enabled | to 3V3: buffers tri-stated |
+| **CH2** | slot +5 V → Schottky → Pico `VSYS` | closed: Pico powered | **open: Pico unpowered** |
+| **CH3** | 6507 `/RES` NPN base → GND | open: firmware controls reset | **closed: transistor forced off** |
 
-**If your switch has only 2 poles** (DPDT): use CH1 and CH2. That is complete for
-the resistor build — CH3 exists only for the buffered build, and with resistors
-there is nothing to tri-state.
-
-**If it has 3 poles**: add CH3 as above. It costs nothing and is ready if you
-later fit the 74LVC245A buffers.
-
-- **CH1** is mandatory. With it open the Pico is dead, its GPIOs are high-Z, and
+- **CH2 is mandatory.** With it open the Pico is dead, its GPIOs are high-Z, and
   the 1 kΩ resistors keep injection at ~1 mA per line.
-- **CH2** matters if the Pico is powered from USB while a real cart is inserted:
+- **CH3** matters if the Pico is powered from USB while a real cart is inserted:
   it guarantees the NPN cannot hold the console in reset regardless of firmware
   state. Worth fitting even in the resistor build.
-- **CH3** only applies if 74LVC245A buffers are fitted; with resistors only it
-  is unused.
+- **Buffers need a third channel.** With 74LVC245A fitted, their `/OE` must be
+  forced high in REAL CART mode; there is no spare channel, so either add one or
+  **unplug the USB cable** — with CH2 open and no USB, the Pico is unpowered and
+  LVC parts are high-Z (`Ioff`).
 
 ### Operating procedure (print this inside the shell)
 
@@ -207,7 +204,7 @@ later fit the 74LVC245A buffers.
 | Condition | Bus state |
 | --- | --- |
 | INTERNAL, Pico powered | Pico drives the bus through 1 kΩ; console held in reset while the drive is served |
-| INTERNAL, Pico unpowered (CH1 open) | Pico pins high-Z; ~1 mA per line into its clamps — acceptable, not zero |
+| INTERNAL, Pico unpowered (CH2 open) | Pico pins high-Z; ~1 mA per line into its clamps — acceptable, not zero |
 | REAL CART, Pico powered from USB | CH3 forces the reset stage off; Pico pins must be configured as inputs by firmware |
 | REAL CART, Pico unpowered | Fully passive bus, only the resistor leakage |
 

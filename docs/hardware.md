@@ -22,7 +22,7 @@ Both use the same pin map, so the same wiring works for either.
 | 1 | 10 kΩ | NPN base pull-up to 3V3 (reset released when unpowered) |
 | 1 | 1N5819 or BAT85 Schottky | console +5 V → VSYS reverse protection |
 | 1 | 100 µF electrolytic + 100 nF ceramic | VSYS decoupling |
-| 1 | **DPDT switch** (3-pole if available) | internal cart / real cartridge selection — see `docs/wiring.md` §7. 2 poles is enough for the resistor build; the 3rd is only for buffers |
+| 1 | **DPDT switch**, 2 positions | mode select — see `docs/wiring.md` §7. **CH2 = Pico +5 V, CH3 = reset force-off**; CH1 unused |
 | 1 | 5.6 V TVS/Zener on `VSYS` (optional) | guards against spikes on the console's 5 V rail |
 | — | 24-way ribbon or 23 wires, headers | slot breakout to Pico |
 
@@ -40,9 +40,9 @@ with the Pico unpowered — that raises the injection current to ~5 mA per line.
 
 | Pole | Connection |
 | --- | --- |
-| CH1 | slot +5 V → Schottky → Pico `VSYS` (on/off) |
-| CH2 | buffer `/OE` → GND (enabled) / 3V3 (tri-stated) — option B only |
+| CH2 | slot +5 V → Schottky → Pico `VSYS` (on/off) |
 | CH3 | 6507 `/RES` NPN base → GND (forces the reset stage off) |
+| — | option B (74LVC245A) additionally needs `/OE` forced high in REAL CART mode; no spare channel, so unplug USB instead |
 
 Positions and the operating procedure are in `docs/wiring.md` §7.
 
