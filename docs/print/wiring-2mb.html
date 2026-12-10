@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Atari 2600 Jr. internal cart — wiring sheet (2 MB Pico)</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color:#111; font-size: 11pt; }
+  h1 { font-size: 20pt; margin: 0 0 2mm 0; }
+  h2 { font-size: 13pt; margin: 7mm 0 2mm 0; border-bottom: 1.5px solid #111; padding-bottom: 1mm; }
+  .sub { color:#444; margin:0 0 4mm 0; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm 0; }
+  th, td { border: 1px solid #666; padding: 1.6mm 2mm; text-align: left; }
+  th { background: #e8e8e8; font-size: 10pt; }
+  td.n { text-align: center; }
+  td.big { font-weight: 600; }
+  td.box { text-align:center; font-size: 14pt; }
+  .warn { border: 2px solid #111; background:#f3f3f3; padding: 3mm; margin: 3mm 0; }
+  .warn b { text-transform: uppercase; }
+  ol.steps li { margin: 2.5mm 0; }
+  .mono { font-family: "Consolas", monospace; white-space: pre; font-size: 10pt;
+           border:1px solid #888; padding: 3mm; background:#fafafa; }
+  .foot { margin-top:6mm; font-size:9pt; color:#555; }
+  .page { page-break-before: always; }
+  .chk { font-size: 13pt; }
+</style></head><body>
+
+<h1>Atari 2600 Jr. internal cart — wiring sheet (2 MB Pico)</h1>
+<p class="sub">Official Raspberry Pi Pico, 2 MB flash · 1.62 MB ROM storage · 1 kΩ resistor build</p>
+
+<div class="warn">
+<b>Read first.</b> Power the console <b>off</b> and unplug it before any soldering.
+The RP2040 is <b>3.3 V only</b> (absolute maximum 3.6 V); the Atari bus is 5 V.
+Every bus line must go through its <b>1 kΩ</b> resistor — do not use 220 Ω.
+Never insert a real cartridge with the internal cart powered.
+</div>
+
+<h2>1. Parts</h2>
+<table>
+<tr><th style="width:60%">Part</th><th>Qty</th><th>Have</th></tr>
+<tr><td>1 kΩ resistor (bus lines)</td><td class="n">21</td><td class="box">☐</td></tr>
+<tr><td>1 kΩ resistor (NPN base)</td><td class="n">1</td><td class="box">☐</td></tr>
+<tr><td>10 kΩ resistor (base to 3V3)</td><td class="n">1</td><td class="box">☐</td></tr>
+<tr><td>2N3904 (or similar NPN)</td><td class="n">1</td><td class="box">☐</td></tr>
+<tr><td>1N5819 / BAT85 Schottky</td><td class="n">1</td><td class="box">☐</td></tr>
+<tr><td>100 µF electrolytic + 100 nF ceramic</td><td class="n">1 + 1</td><td class="box">☐</td></tr>
+<tr><td>DPDT switch, 2 positions (CH2 / CH3)</td><td class="n">1</td><td class="box">☐</td></tr>
+<tr><td>Raspberry Pi Pico (official) module</td><td class="n">1</td><td class="box">☐</td></tr>
+<tr><td>Cartridge-slot breakout or donor cartridge</td><td class="n">1</td><td class="box">☐</td></tr>
+<tr><td>Hook-up wire, heat-shrink</td><td class="n">—</td><td class="box">☐</td></tr>
+</table>
+
+<h2>2. Wire list — Pico side first</h2>
+<p class="sub">Wire from the Pico's physical pin to the slot contact, with one 1 kΩ resistor in series.</p>
+<table>
+<tr><th>#</th><th>GPIO</th><th>Pico pin</th><th>Signal</th>
+    <th>Slot pad (UnoCart)</th><th>Slot pin (Deathskull)</th><th>Series R</th><th>Done</th></tr>
+<tr><td class='n'>1</td><td class='n big'>GP0</td><td class='n big'>1</td><td class='big'>A0</td><td class='n'>20</td><td class='n'>8</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>2</td><td class='n big'>GP1</td><td class='n big'>2</td><td class='big'>A1</td><td class='n'>19</td><td class='n'>7</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>3</td><td class='n big'>GP2</td><td class='n big'>4</td><td class='big'>A2</td><td class='n'>18</td><td class='n'>6</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>4</td><td class='n big'>GP3</td><td class='n big'>5</td><td class='big'>A3</td><td class='n'>17</td><td class='n'>5</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>5</td><td class='n big'>GP4</td><td class='n big'>6</td><td class='big'>A4</td><td class='n'>16</td><td class='n'>4</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>6</td><td class='n big'>GP5</td><td class='n big'>7</td><td class='big'>A5</td><td class='n'>15</td><td class='n'>3</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>7</td><td class='n big'>GP6</td><td class='n big'>9</td><td class='big'>A6</td><td class='n'>14</td><td class='n'>2</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>8</td><td class='n big'>GP7</td><td class='n big'>10</td><td class='big'>A7</td><td class='n'>13</td><td class='n'>1</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>9</td><td class='n big'>GP8</td><td class='n big'>11</td><td class='big'>A8</td><td class='n'>10</td><td class='n'>22</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>10</td><td class='n big'>GP9</td><td class='n big'>12</td><td class='big'>A9</td><td class='n'>9</td><td class='n'>21</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>11</td><td class='n big'>GP10</td><td class='n big'>14</td><td class='big'>A10</td><td class='n'>7</td><td class='n'>19</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>12</td><td class='n big'>GP11</td><td class='n big'>15</td><td class='big'>A11</td><td class='n'>8</td><td class='n'>20</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>13</td><td class='n big'>GP12</td><td class='n big'>16</td><td class='big'>A12 / enable</td><td class='n'>6</td><td class='n'>18</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>14</td><td class='n big'>GP13</td><td class='n big'>17</td><td class='big'>D0</td><td class='n'>21</td><td class='n'>9</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>15</td><td class='n big'>GP14</td><td class='n big'>19</td><td class='big'>D1</td><td class='n'>22</td><td class='n'>10</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>16</td><td class='n big'>GP15</td><td class='n big'>20</td><td class='big'>D2</td><td class='n'>23</td><td class='n'>11</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>17</td><td class='n big'>GP16</td><td class='n big'>21</td><td class='big'>D3</td><td class='n'>1</td><td class='n'>13</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>18</td><td class='n big'>GP17</td><td class='n big'>22</td><td class='big'>D4</td><td class='n'>2</td><td class='n'>14</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>19</td><td class='n big'>GP18</td><td class='n big'>24</td><td class='big'>D5</td><td class='n'>3</td><td class='n'>15</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>20</td><td class='n big'>GP19</td><td class='n big'>25</td><td class='big'>D6</td><td class='n'>4</td><td class='n'>16</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+<tr><td class='n'>21</td><td class='n big'>GP20</td><td class='n big'>26</td><td class='big'>D7</td><td class='n'>5</td><td class='n'>17</td><td class='n'>1 kΩ</td><td class='box'>☐</td></tr>
+</table>
+<p class="sub"><b>Pin 1 is the top-left pin with the USB port at the top.</b> Pins 1–20 run down the left
+side, 21–40 back up the right side. GP0 = pin 1, but GP2 = pin 4 (pin 3 is GND).</p>
+
+<h2 class="page">3. Power, reset and switch</h2>
+
+<h3>Power</h3>
+<div class="mono">slot +5 V  (UC 11 / DS 23) ──► CH2 ──► 1N5819 ──► Pico VSYS (pin 39)
+slot GND    (UC 12+24 / DS 12+24) ──────────────────► Pico GND (pin 38, 3, 8, 13, 18, 23 or 28)
+                                                     100 µF + 100 nF from VSYS to GND</div>
+
+<h3>6507 /RES hold — this is the only wire that goes to the CPU, not the slot</h3>
+<div class="mono">GP21 (pin 27) ──1 kΩ──┐
+                        ├── base  2N3904      emitter ──► GND
+        3V3 (pin 36) ──10 kΩ──┘               collector ──► 6507 pin 1  (/RES)</div>
+<p class="sub">GP21 high = console held in reset. Unpowered Pico = transistor off = a real cart boots normally.</p>
+
+<h3>Mode switch (two positions: INTERNAL / REAL CART)</h3>
+<table>
+<tr><th>Channel</th><th>Connect</th><th>INTERNAL</th><th>REAL CART</th></tr>
+<tr><td class="big">CH2</td><td>slot +5 V → Schottky → VSYS</td><td>closed</td><td><b>open (Pico off)</b></td></tr>
+<tr><td class="big">CH3</td><td>NPN base → GND</td><td>open</td><td><b>closed (reset stage off)</b></td></tr>
+</table>
+<p class="sub">CH1 is not used. Always power the console off before moving the switch.</p>
+
+<h2>4. Build order — tick as you go</h2>
+<ol class="steps">
+<li class="chk">☐ Solder the slot breakout, <b>Pico disconnected</b>. Insert a real cart: it must still boot.</li>
+<li class="chk">☐ Continuity-check every slot contact to the 6507/TIA. Confirm +5 V and GND.</li>
+<li class="chk">☐ Wire GND and +5 V only (through CH2 and the Schottky). Measure 5 V at VSYS, 3.3 V at pin 36.</li>
+<li class="chk">☐ Wire the 21 bus lines, each with its 1 kΩ resistor. Keep them short.</li>
+<li class="chk">☐ Wire the /RES stage. With the switch on INTERNAL, GP21 low must let the console run.</li>
+<li class="chk">☐ Wire CH3 to the NPN base. On REAL CART the console must boot a real cart with the Pico off.</li>
+<li class="chk">☐ Flash the firmware (below), insert the card, power on: the menu must appear.</li>
+</ol>
+
+<h2>5. Firmware for this board</h2>
+<table>
+<tr><th>Wiring</th><th>Build</th><th>Release asset</th></tr>
+<tr><td>1 kΩ resistors (this document)</td><td class="big">pico</td><td class="mono_s">firmware-pico-2mb.uf2</td></tr>
+<tr><td>74LVC245A buffers (later)</td><td class="big">pico-buf</td><td class="mono_s">firmware-pico-2mb-buffered.uf2</td></tr>
+</table>
+<p class="sub">Flash: hold BOOTSEL, plug USB, drag the .uf2 onto RPI-RP2. The drive appears a few seconds
+after reboot and stays until the cable is unplugged.</p>
+
+<h2>6. If it does not work</h2>
+<table>
+<tr><th>Symptom</th><th>Check</th></tr>
+<tr><td>No picture at all</td><td>CH2 closed / Pico powered; GND good; /RES stage not stuck on</td></tr>
+<tr><td>Black screen, then menu</td><td>Normal — the cart holds reset while the USB drive is mounted</td></tr>
+<tr><td>Garbled graphics</td><td>A slot contact is on the wrong line — re-check A0–A12 and D0–D7 with a meter</td></tr>
+<tr><td>Real cart does not boot</td><td>CH3 must ground the NPN base; Pico must be unpowered (CH2 open)</td></tr>
+<tr><td>No drive on the PC</td><td>Data cable, not charge-only; replug once</td></tr>
+</table>
+
+<p class="foot">Repository: github.com/danyboy666/Atari-2600-jr-Pico-rom-cart · docs/wiring.md · rev v1.0.4. Pinout verified against the Raspberry Pi Pico datasheet; GPIO map from firmware/include/board.h.</p>
+</body></html>

@@ -132,6 +132,7 @@ tools/               flash and ROM-copy helpers
 | [docs/design-decisions.md](docs/design-decisions.md) | why each decision was made (D1–D15) |
 | [docs/project-rules.md](docs/project-rules.md) | non-negotiable rules and verification status |
 | [docs/ai-assistance.md](docs/ai-assistance.md) | AI disclosure and the level-shifter review |
+| [docs/print/](docs/print/) | **print-ready wiring sheets** — `wiring-2mb.pdf`, `wiring-4mb.pdf` (plus HTML source) |
 | [CHANGELOG.md](CHANGELOG.md) | release history |
 
 ## License and credits

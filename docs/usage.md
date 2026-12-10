@@ -33,6 +33,11 @@ If no drive appears within ~30 s:
 2. Still nothing? The firmware did not start — use BOOTSEL (method B below) and
    reflash.
 
+**Building the hardware?** Print `docs/print/wiring-2mb.pdf` (official Pico) or
+`docs/print/wiring-4mb.pdf` (4 MB clone) and follow it on the bench. Both are A4,
+four pages, with a wire list, the reset stage, the switch and a tick-box build
+order.
+
 ## 1. Adding or changing ROMs
 
 The card is a plain FAT volume; the whole drive *is* the ROM folder.

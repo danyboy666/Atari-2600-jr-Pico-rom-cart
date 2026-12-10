@@ -200,3 +200,17 @@ No firmware change.
 - Also corrected in `docs/hardware.md` (BOM + wiring table),
   `docs/wiring.md` (power diagram said CH1), `docs/project-rules.md` and
   `docs/design-decisions.md`.
+
+## Printable wiring sheets
+
+- **`docs/print/wiring-2mb.pdf`** and **`docs/print/wiring-4mb.pdf`**: A4,
+  four pages each, meant to be printed and followed at the bench.
+  - Parts checklist, full wire list ordered by **Pico physical pin** (GPIO,
+    physical pin, signal, both slot numbering conventions, series resistor,
+    tick box), power, `/RES` stage, CH2/CH3 switch table, tick-box build order,
+    firmware table, and a symptom/check table.
+  - Pinout verified against the Raspberry Pi Pico datasheet and documentation
+    (GP0 = pin 1, GND on 3/8/13/18/23/28/38, VSYS 39, 3V3 36, GP21 = pin 27).
+  - The two sheets differ only in board, filesystem size and firmware asset.
+- HTML sources (`wiring-2mb.html`, `wiring-4mb.html`) are committed alongside so
+  the sheets can be regenerated or edited.
