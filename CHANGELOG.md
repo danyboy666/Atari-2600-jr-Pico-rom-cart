@@ -1,5 +1,11 @@
 # Changelog
 
+> Note: the documentation was consolidated on 2026-12-10. Some older entries
+> below refer to files that no longer exist (`ai-assistance.md`,
+> `project-rules.md`, `design-decisions.md`, `storage.md`); their content was
+> folded into `README.md`, `docs/wiring.md`, `docs/level-shifting.md` and
+> `docs/troubleshooting.md`.
+
 ## v1.0.0-4mb — RP2040 4 MB clone
 
 Same firmware as `v1.0.0-2mb`, built for RP2040 boards with **4 MB** of flash
@@ -231,3 +237,34 @@ No firmware change.
   two published tables differ.
 - Regenerated `docs/print/wiring-2mb.pdf` and `wiring-4mb.pdf` (4 pages each).
 - Design record: added **D16**.
+
+## Documentation rewrite — plain language, fewer files
+
+Rewritten from scratch for readability. No firmware change.
+
+- Removed four overlapping documents: `ai-assistance.md`, `project-rules.md`,
+  `design-decisions.md`, `storage.md`.
+- Their content is now in: `README.md` (AI note, short design notes),
+  `docs/wiring.md` (the non-negotiable rules), `docs/level-shifting.md` (the
+  5 V-tolerance myth), `docs/troubleshooting.md` (the failures).
+- `README.md`, `docs/usage.md`, `docs/wiring.md`, `docs/hardware.md`,
+  `docs/roms.md`, `docs/level-shifting.md`, `docs/bankswitching.md` and
+  `docs/troubleshooting.md` rewritten in short, direct sentences.
+- Print sheets: footer simplified, PDFs regenerated.
+
+Documentation set is now eight Markdown files plus the print sheets:
+
+```
+README.md                    overview and quick start
+CHANGELOG.md                 release history
+docs/usage.md                flashing, ROMs, real-cartridge switch
+docs/wiring.md               slot map, Pico pins, power, reset, switch
+docs/hardware.md             parts, boards, enclosure
+docs/roms.md                 what is on the card, naming, filling it
+docs/level-shifting.md       1 kΩ vs 74LVC245A, parts that do not work
+docs/bankswitching.md        supported types and limits
+docs/troubleshooting.md      symptoms and fixes
+docs/print/*.pdf             printable wiring checklists
+docs/curated-roms.txt        list of curated titles
+docs/full-layout.tsv         exact card layout
+```

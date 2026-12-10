@@ -1,73 +1,76 @@
-# ROM sets
+# ROMs on the card
 
-**No ROM images are stored in this repository.** Everything here is a list of
-titles and tooling; the images live on your own card and in your own archive.
+No ROM images are in this repository. `docs/` only lists titles; the files live
+on your card and in your own archive.
 
-## What the card holds
+## What is on the card
 
-Two files describe the sets (names only):
+The 4 MB build currently holds 452 files (2.84 MB), 438 KB free:
 
-- `docs/curated-roms.txt` — the curated 120-title list, in tiers.
-- `docs/full-layout.tsv` — the exact card layout actually written
-  (`zip`, source folder, destination folder, name).
-
-The curated list was built from the AtariAge top-100 community vote,
-Atarimania's ratings and GamesRadar's list, then filtered to
-**US retail releases only** — no homebrews, prototypes or pirates.
-
-## Measured set sizes
-
-| Folder | ROMs | Raw | With 4 KB clusters |
-| --- | --- | --- | --- |
-| (1_1) US | 385 | 2294 KB | 2380 KB |
-| (1_2) Europe (NTSC) | 16 | 136 KB | 136 KB |
-| (1_3) Europe (non-NTSC) | 26 | 108 KB | 108 KB |
-| (1_4) Brazil | 2 | 8 KB | 8 KB |
-| (1_5) Cassettes | 12 | 173 KB | 212 KB |
-| (1_6) Light Gun | 2 | 32 KB | 32 KB |
-| (1_7) Special Releases | 5 | 22 KB | 24 KB |
-| **total** | **448** | **2.71 MB** | **2.83 MB** |
-
-Only the 4 MB board can hold all of it (~3.4 MB usable). The 2 MB board fits
-~248 ROMs (measured: 1.43 MB of data, 12 KB free).
-
-## Naming rules
-
-- Menu names are truncated at **32 characters**, so long titles must be
-  shortened. Examples already applied:
-  `Pigs in Space starring Miss Piggy` → `Pigs in Space`,
-  `Smurfs - Rescue in Gargamel's Castle` → `Smurfs`,
-  `Revenge of the Beefsteak Tomatoes` → `Beefsteak Tomatoes`.
-- The scene set's redundant ` I` suffix is stripped:
-  `Pitfall! I` → `Pitfall!`, `Defender I` → `Defender`, `River Raid I` → `River Raid`.
-- Keep the extension from inside the archive (`.a26` / `.bin`). Extension-less
-  entries get `.bin`.
-
-## Extensions and cartridge types
-
-Only `.a26`, `.bin` and `.rom` are used, and all three map to `base_type_None`
-in `src/cartridge_detection.cpp` — the extension is a hint, and the type is
-detected from file size and content:
-
-| Size | Detected as |
+| Folder | Files |
 | --- | --- |
-| 2048 | 2K |
-| 4096 | 4K |
-| 8192 | F8 / E0 / 3E / 3F / UA / FE / 0840 / E7 (heuristic) |
-| 10495 | DPC (Pitfall II) |
-| 12288 | E7 or FA |
-| 16384 | E7 / 3E / F6 |
+| US/A-B-C | 71 |
+| US/D-E-F | 48 |
+| US/G-H-I | 30 |
+| US/J-K-L | 21 |
+| US/M-N-O | 43 |
+| US/P-Q-R | 47 |
+| US/S-T-U | 104 |
+| US/V-W-X | 17 |
+| US/Y-Z | 3 |
+| US/0-9 | 1 |
+| Europe-NTSC | 16 |
+| Europe-PAL | 26 |
+| Brazil | 2 |
+| Cassettes | 16 |
+| Light-Gun | 2 |
+| Special | 5 |
 
-The 8 KB titles depend on heuristics; a mis-detection shows as wrong graphics,
-not as a load failure. Zipped ROMs are **not** supported — there is no
-decompressor in the firmware.
+`docs/full-layout.tsv` is the exact list: zip name, source folder, destination
+folder, output name.
+
+## Naming
+
+The menu truncates names at 32 characters, so longer ones must be shortened:
+
+| Original | On the card |
+| --- | --- |
+| Pigs in Space starring Miss Piggy | Pigs in Space |
+| Smurfs - Rescue in Gargamel's Castle | Smurfs |
+| Revenge of the Beefsteak Tomatoes | Beefsteak Tomatoes |
+
+The set's redundant " I" suffix is also dropped: `Pitfall! I` becomes `Pitfall!`,
+`Defender I` becomes `Defender`.
+
+Keep the extension from inside the archive. Files with no extension become
+`.bin`.
+
+## Sizes and types
+
+Only `.a26` and `.bin` are used. Both map to "detect by content", so the
+extension is only a hint.
+
+| Size | Files | Detected as |
+| --- | --- | --- |
+| 2048 | 43 | 2K |
+| 4096 | 251 | 4K |
+| 8192 | 96 | F8 / E0 / 3E / 3F / UA / FE / 0840 / E7 |
+| 8448 | 13 | Supercharger |
+| 10495 | 1 | DPC (Pitfall II) |
+| 12288 | 3 | E7 or FA |
+| 16384 | 42 | E7 / 3E / F6 |
+| 25344 | 1 | Supercharger, 3 tapes |
+| 32768 | 1 | F4 (Fatal Run) |
+| 33792 | 1 | Supercharger, 4 tapes |
 
 ## Filling the card
 
 ```powershell
-# docs/full-layout.tsv columns: zip, source subfolder, destination folder, name
+# full-layout.tsv columns: zip, source subfolder, destination folder, name
 .\tools\copy_roms.ps1 -Tsv ..\docs\full-layout.tsv -Root ..\ROMS -Drive E:
 ```
 
-The script takes the extension from inside each archive and creates the group
-folders. Verify afterwards with `Get-ChildItem -Recurse | Measure-Object`.
+The script creates the folders and takes the extension from inside each archive.
+Two archives hold three tapes each (`Dragonstomper`, `Party Mix`); the script
+copies only the first, so the remaining tapes were added by hand as
+`... (tape 2)` and `... (tape 3)`.
