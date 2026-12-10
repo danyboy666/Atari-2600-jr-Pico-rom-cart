@@ -214,3 +214,20 @@ No firmware change.
   - The two sheets differ only in board, filesystem size and firmware asset.
 - HTML sources (`wiring-2mb.html`, `wiring-4mb.html`) are committed alongside so
   the sheets can be regenerated or edited.
+
+## Printable sheets rebuilt around a physical slot map
+
+- The two numbering conventions (Deathskull/ACM vs UnoCart) are **no longer
+  presented as the pinout**. The sheets now describe the connector as **12
+  positions × 2 faces**, derived from the UnoCart EAGLE footprint and
+  cross-checked against the Deathskull table (they agree once the different
+  numbering is accounted for).
+- New **"identify it in two minutes"** section: continuity from each finger to the
+  6507, with a tick box per line and the 6507 pin numbers
+  (A0=5 … A12=17, D0=25 … D7=18, Vcc=4, Vss=2, `/RES`=1).
+- Wire list now shows, per signal: GPIO, **Pico physical pin**, slot position,
+  face, and the 6507 pin used to verify it.
+- `docs/wiring.md` §1 rewritten the same way, with a short note explaining why the
+  two published tables differ.
+- Regenerated `docs/print/wiring-2mb.pdf` and `wiring-4mb.pdf` (4 pages each).
+- Design record: added **D16**.

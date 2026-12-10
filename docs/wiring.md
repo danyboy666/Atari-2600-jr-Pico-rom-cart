@@ -27,45 +27,61 @@ What that means in practice:
   `docs/hardware.md` for the mechanical requirements (vent clearance, BOOT access,
   strain relief, clip design).
 
-## 1. Cartridge slot pinout
+## 1. Cartridge slot pinout — physical
 
-24-contact, 0.1" pitch, dual-sided edge connector. Two published numbering
-conventions exist and they are **mirrored**: the same physical contact is
-"pin 1" in one and "pad 13" in the other.
+The socket is two rows of 12 identical fingers. Number the **positions** 1–12
+along the edge and call the two faces **Face 1** and **Face 2**. Every position
+carries one signal on each face:
 
-| Deathskull / ACM numbering | UnoCart `2600SMALL` numbering | Signal |
+| Position | Face 1 | Face 2 |
 | --- | --- | --- |
-| 1 | 13 | A7 |
-| 2 | 14 | A6 |
-| 3 | 15 | A5 |
-| 4 | 16 | A4 |
-| 5 | 17 | A3 |
-| 6 | 18 | A2 |
-| 7 | 19 | A1 |
-| 8 | 20 | A0 |
-| 9 | 21 | D0 |
-| 10 | 22 | D1 |
-| 11 | 23 | D2 |
-| 12 | 24 | GND |
-| 13 | 1 | D3 |
-| 14 | 2 | D4 |
-| 15 | 3 | D5 |
-| 16 | 4 | D6 |
-| 17 | 5 | D7 |
-| 18 | 6 | A12 / enable (active **high**) |
-| 19 | 7 | A10 |
-| 20 | 8 | A11 |
-| 21 | 9 | A9 |
-| 22 | 10 | A8 |
-| 23 | 11 | +5 V |
-| 24 | 12 | GND |
+| 1 | D3 | GND |
+| 2 | D4 | D2 |
+| 3 | D5 | D1 |
+| 4 | D6 | D0 |
+| 5 | D7 | A0 |
+| 6 | A12 / enable | A1 |
+| 7 | A10 | A2 |
+| 8 | A11 | A3 |
+| 9 | A9 | A4 |
+| 10 | A8 | A5 |
+| 11 | +5 V | A6 |
+| 12 | GND | A7 |
+
+Source: the UnoCart-2600 breakout EAGLE footprint (`2600SMALL`), where pads 1–12
+and 13–24 sit at the same coordinates on opposite faces. Cross-checked against
+the Deathskull/ACM table — the two agree once you account for their different
+numbering (Deathskull numbers like a DIP: 1→12 along one row, 13→24 back along
+the other; UnoCart numbers each row independently from the same end).
+
+**Which face is Face 1, and which end is position 1, cannot be derived from any
+table** — it depends on how the socket sits in the shell. Establish it once with a
+meter: console off, continuity from each finger to the 6507 (28-pin DIP):
+
+| Signal | 6507 pin | | Signal | 6507 pin |
+| --- | --- | --- | --- | --- |
+| A0 | 5 | | D0 | 25 |
+| A1 | 6 | | D1 | 24 |
+| A2 | 7 | | D2 | 23 |
+| A3 | 8 | | D3 | 22 |
+| A4 | 9 | | D4 | 21 |
+| A5 | 10 | | D5 | 20 |
+| A6 | 11 | | D6 | 19 |
+| A7 | 12 | | D7 | 18 |
+| A8 | 13 | | +5 V | 4 (Vcc) |
+| A9 | 14 | | GND | 2 (Vss) |
+| A10 | 15 | | **/RES** | **1** |
+| A11 | 16 | | | |
+| A12 | 17 | | | |
+
+Then each finger maps to exactly one row of the table above.
 
 **There is no `/RES` and no R/W line on the cartridge slot.** The reset must be
 taken to the 6507 itself, and the cartridge cannot tell a read from a write in
 hardware.
 
-Because the numbering is ambiguous, trust the **silkscreen of the UnoCart
-breakout** or a continuity test, never a pin-number table alone.
+Print-ready versions with this table and a tick-box continuity list:
+`docs/print/wiring-2mb.pdf` and `docs/print/wiring-4mb.pdf`.
 
 ## 2. UnoCart cartridge-slot breakout
 

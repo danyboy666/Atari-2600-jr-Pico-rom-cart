@@ -216,3 +216,24 @@ external chat's claims that the RP2040 is 5 V tolerant and that the 2600 supplie
 **Consequence:** code and prose are reviewed-by-owner, not audited engineering.
 Hardware claims are marked **UNVERIFIED** where they are not backed by a file,
 schematic or datasheet.
+
+---
+
+## D16 — Describe the slot physically, verify by continuity
+
+**Decision:** stop presenting two competing pin-numbering conventions as if they
+were the pinout. Describe the connector as 12 **positions** × 2 **faces**, and
+make the build sheets require a one-time continuity check against the 6507.
+
+**Why:** the 2600 edge connector has two rows of identical fingers, and published
+tables number them differently — Deathskull/ACM like a DIP (1→12 one row, 13→24
+back along the other), UnoCart like two independent rows. Both describe the same
+metal; the labels just differ. That produced real confusion at the bench.
+
+**Consequence:** the position/face table (derived from the UnoCart EAGLE footprint
+and cross-checked against Deathskull) tells you which two signals share a
+position; the continuity table tells you which physical finger that is on *your*
+console. `/RES` is excluded because it is not on the slot at all.
+
+**Unverified:** the position numbering assumes the UnoCart footprint's orientation;
+the face/end mapping must be established with a meter.
